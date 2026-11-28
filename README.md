@@ -1,20 +1,45 @@
-[![Pub Version](https://img.shields.io/pub/v/supadart)](https://pub.dev/packages/supadart)
-[![Pub Points](https://img.shields.io/pub/points/supadart)](https://pub.dev/packages/supadart)
-[![GitHub Stars](https://img.shields.io/github/stars/mmvergara/supadart)](https://github.com/mmvergara/supadart/stargazers)
-[![Runtime Test](https://github.com/mmvergara/supadart/actions/workflows/dart.yml/badge.svg)](https://github.com/mmvergara/supadart/actions/workflows/dart.yml)
-[![GitHub License](https://img.shields.io/github/license/mmvergara/supadart)](https://github.com/mmvergara/supadart/blob/main/LICENSE)
-
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mmvergara/supadart/main/assets/logo-dark.svg"/>
-    <img src="https://raw.githubusercontent.com/mmvergara/supadart/main/assets/logo.svg" alt="supadart" width="420"/>
-  </picture>
+  <img src="https://raw.githubusercontent.com/mmvergara/supadart/main/assets/logo-mark.svg" alt="Supadart logo" width="140"/>
 </p>
 
-# Supadart 🎯
+<h1 align="center">Supadart</h1>
 
-Typesafe Supabase Flutter Queries <br/>
-Generate Flutter / Dart 🎯 classes from your Supabase schema.
+<p align="center">
+  <strong>Typesafe Supabase models for Dart and Flutter.</strong><br/>
+  Generate models, insert and update helpers, enums and a typed client from your Supabase schema with one command.
+</p>
+
+<p align="center">
+  <a href="https://pub.dev/packages/supadart"><img src="https://img.shields.io/pub/v/supadart?label=pub" alt="pub version"/></a>
+  <a href="https://pub.dev/packages/supadart/score"><img src="https://img.shields.io/pub/points/supadart" alt="pub points"/></a>
+  <a href="https://pub.dev/packages/supadart"><img src="https://img.shields.io/pub/dm/supadart?label=downloads" alt="monthly downloads"/></a>
+  <a href="https://github.com/mmvergara/supadart/actions/workflows/dart.yml"><img src="https://img.shields.io/github/actions/workflow/status/mmvergara/supadart/dart.yml?branch=main&label=tests&logo=github" alt="tests"/></a>
+  <a href="https://github.com/mmvergara/supadart/blob/main/LICENSE"><img src="https://img.shields.io/github/license/mmvergara/supadart" alt="license"/></a>
+  <a href="https://github.com/mmvergara/supadart/stargazers"><img src="https://img.shields.io/github/stars/mmvergara/supadart" alt="GitHub stars"/></a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-supported-02569B?logo=flutter&logoColor=white" alt="Flutter supported"/>
+  <img src="https://img.shields.io/badge/Dart-supported-0175C2?logo=dart&logoColor=white" alt="Dart supported"/>
+  <img src="https://img.shields.io/badge/Supabase-hosted%20%26%20local-3ECF8E?logo=supabase&logoColor=white" alt="Supabase hosted and local"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-types%20%26%20enums-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL types and enums"/>
+</p>
+
+<p align="center">
+  <a href="https://mmvergara.github.io/supadart/"><img src="https://raw.githubusercontent.com/mmvergara/supadart/main/assets/readme-banner.png" alt="Supadart turns a Supabase table into a generated Dart class you query with types" width="100%"/></a>
+</p>
+
+<p align="center">
+  <a href="https://mmvergara.github.io/supadart/">Website</a> ·
+  <a href="#generating-dart-classes">Install</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#example-usage">Usage</a> ·
+  <a href="#working-with-enums">Enums</a> ·
+  <a href="#working-with-multiple-schemas">Multiple schemas</a> ·
+  <a href="#working-with-jsonb-custom-types">JSONB types</a>
+</p>
+
+---
 
 ```dart
 // allBooks is a typeof List<Books>
