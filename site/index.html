@@ -45,8 +45,9 @@
 }
 </script>
 
+
 <style>
-/* Layout: a single scrolling page. Hero pairs the pitch with three stacked code "layers" (table, class, query) echoing the logo; then steps, code showcase, features, links. */
+/* Layout: one scrolling page on a 4px spacing scale. The hero pairs the pitch with three stacked code layers (table, class, query) that echo the logo. Below it: a connected three-step track, a code showcase band, a split features section (pinned heading and type mappings, feature list beside it), a closing call to action, and a footer that holds the resource links. */
 :root {
   --bg: #F3F7F5;
   --surface: #FFFFFF;
@@ -65,8 +66,19 @@
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Spacing scale (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  /* Roles */
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --section: clamp(var(--s-8), 9vw, var(--s-10));
   --radius: 14px;
-  --maxw: 1120px;
+  --radius-sm: 10px;
+  --maxw: 1160px;
+  --nav-h: 61px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -84,174 +96,228 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + var(--s-5)); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-size: 16px; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+::selection { background: color-mix(in srgb, var(--green) 32%, transparent); color: var(--ink); }
+pre ::selection, pre::selection, code ::selection { background: #34E0A140; color: #FFFFFF; }
 img { max-width: 100%; display: block; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+pre, .snippet, .install code { scrollbar-width: thin; scrollbar-color: #ffffff30 transparent; }
+.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
-.wrap {
-  max-width: var(--maxw); margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
+.wrap { max-width: var(--maxw); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
-h2 { font-size: clamp(28px, 4vw, 40px); }
-.eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); font-weight: 600; }
-.lede { color: var(--muted); font-size: 18px; max-width: 58ch; margin: 0; }
-section { padding-block: 88px; }
-.section-head { display: grid; gap: 12px; margin-bottom: 40px; max-width: 64ch; }
+h2 { font-size: clamp(30px, 4.2vw, 46px); }
+.lede { color: var(--muted); font-size: 18px; max-width: 54ch; margin: 0; text-wrap: pretty; }
+code { font-family: var(--font-mono); }
 
 /* Nav */
-.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.brand { display: flex; align-items: center; }
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: var(--nav-h); }
+.brand-row { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
+.brand { display: flex; align-items: center; flex: none; }
 .brand img { height: 30px; width: auto; }
 .brand .dark-logo { display: none; }
 @media (prefers-color-scheme: dark) { .brand .light-logo { display: none; } .brand .dark-logo { display: block; } }
-.nav-links { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500; }
-.nav-links a { text-decoration: none; color: var(--muted); }
-.nav-links a:hover { color: var(--ink); }
-.nav-links .gh { color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
-@media (max-width: 640px) { .nav-links .opt { display: none; } }
+.tagline { color: var(--muted); font-size: 14px; padding-left: var(--s-4); border-left: 1px solid var(--line); white-space: nowrap; }
+@media (max-width: 1000px) { .tagline { display: none; } }
+.nav-links { display: flex; align-items: center; gap: var(--s-1); font-size: 15px; font-weight: 500; }
+.nav-links a { text-decoration: none; color: var(--muted); padding: var(--s-2) var(--s-3); border-radius: 8px; }
+.nav-links a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.nav-links .gh { color: var(--ink); display: inline-flex; align-items: center; gap: var(--s-2); }
+@media (max-width: 680px) { .nav-links .opt { display: none; } }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 46px; padding: 0 var(--s-5); border-radius: var(--radius-sm); font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out), color .2s var(--ease-out); }
 .btn-primary { background: var(--ink); color: var(--bg); }
 .btn-primary:hover { background: var(--green); color: #06140F; }
 .btn-ghost { border-color: var(--line); background: var(--surface); }
 .btn-ghost:hover { border-color: var(--green); }
 
 /* Hero */
-.hero { padding-block: 72px 96px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-@media (max-width: 920px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
-.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; }
-.hero h1 { font-size: clamp(40px, 6.2vw, 68px); }
+.hero { padding-block: var(--s-9) var(--section); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.hero h1 { font-size: clamp(42px, 6.4vw, 76px); letter-spacing: -0.03em; line-height: 1.02; }
 .hero h1 em { font-style: normal; color: var(--green); }
+.hero .lede { margin-top: var(--s-5); }
 .install {
-  display: flex; align-items: center; gap: 12px; max-width: 100%;
-  background: var(--code-bg); color: var(--code-fg); border-radius: 12px;
-  padding: 12px 12px 12px 18px; font-family: var(--font-mono); font-size: 14.5px;
+  margin-top: var(--s-7);
+  display: flex; align-items: center; gap: var(--s-3); max-width: 100%;
+  background: var(--code-bg); color: var(--code-fg); border-radius: var(--radius-sm);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-5); font-family: var(--font-mono); font-size: 14.5px; min-height: 56px;
 }
-.install code { overflow-x: auto; white-space: nowrap; flex: 1; min-width: 0; }
-.install .prompt { color: var(--code-str); user-select: none; margin-right: 8px; }
-.copy { flex: none; font: 600 13px var(--font-body); color: var(--code-fg); background: #ffffff14; border: 1px solid #ffffff22; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+.install code { overflow-x: auto; white-space: nowrap; flex: 1; min-width: 0; padding-block: var(--s-2); }
+.install .prompt { color: var(--code-str); user-select: none; margin-right: var(--s-2); }
+.copy { flex: none; display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--font-body); color: var(--code-fg); background: #ffffff14; border: 1px solid #ffffff22; min-height: 40px; padding: 0 var(--s-3); border-radius: 8px; cursor: pointer; transition: background-color .2s var(--ease-out); }
 .copy:hover { background: #ffffff26; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.copy .icon { width: 14px; height: 14px; }
+.cta { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.hero .cta { margin-top: var(--s-4); }
+.badges { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; margin-top: var(--s-6); }
 .badges img { height: 20px; width: auto; }
 
-/* Layer stack */
-.stack { position: relative; display: grid; min-width: 0; }
+/* Layer stack: three cards fanned down and to the right, like the logo's plates */
+.stack { --step-x: 7%; --step-y: 172px; position: relative; display: grid; min-width: 0; padding-bottom: calc(var(--step-y) * 2.25); }
 .layer {
   grid-area: 1 / 1; align-self: start; background: var(--code-bg); color: var(--code-fg);
   border: 1px solid #ffffff24; border-radius: var(--radius);
-  box-shadow: 0 24px 48px -24px #04100c80;
+  box-shadow: 0 2px 4px #04100c33, 0 28px 56px -28px #04100c99;
   font-family: var(--font-mono); font-size: 13px; line-height: 1.65;
-  overflow: hidden; min-width: 0;
+  overflow: hidden; min-width: 0; width: 86%;
+  transform: translate(calc(var(--i) * var(--step-x)), calc(var(--i) * var(--step-y)));
 }
-.layer header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #ffffff12; font-size: 12px; color: var(--code-dim); }
+.layer header { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-bottom: 1px solid #ffffff12; font-size: 12px; color: var(--code-dim); }
 .layer header b { color: var(--code-fg); font-weight: 600; }
-.layer header .tag { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
-.layer pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; }
-.l1 { transform: translate(0, 0); width: 86%; }
+.layer header .tag { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px var(--s-2); border-radius: 999px; }
+.layer pre { margin: 0; padding: var(--s-4) var(--s-4) var(--s-5); overflow-x: auto; }
+.l1 { --i: 0; }
 .l1 .tag { background: #34E0A124; color: var(--code-str); }
-.l2 { transform: translate(7%, 172px); width: 88%; }
+.l2 { --i: 1; width: 88%; }
 .l2 .tag { background: #F2C46B24; color: var(--code-type); }
-.l3 { transform: translate(14%, 384px); width: 86%; }
+.l3 { --i: 2.2; }
 .l3 .tag { background: #4FA3FF24; color: var(--code-key); }
-.stack { padding-bottom: 384px; }
-@media (max-width: 560px) {
-  .l1, .l2, .l3 { width: 100%; }
-  .l2 { transform: translate(0, 172px); }
-  .l3 { transform: translate(0, 390px); }
-  .stack { padding-bottom: 390px; }
+@media (prefers-reduced-motion: no-preference) {
+  .layer { animation: fan .9s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
+  @keyframes fan { from { transform: translate(0, calc(var(--i) * var(--step-y) * .55)); } }
 }
-.k { color: var(--code-key); }
-.s { color: var(--code-str); }
-.t { color: var(--code-type); }
-.c { color: var(--code-dim); }
+@media (max-width: 960px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s-8); }
+  .hero { padding-top: var(--s-8); }
+}
+@media (max-width: 560px) {
+  .stack { --step-x: 0px; }
+  .layer, .l2 { width: 100%; }
+}
 
-/* Steps */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
-@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
-.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-.step .n { font-family: var(--font-mono); font-weight: 600; font-size: 13px; color: var(--green); }
-.step h3 { font-size: 21px; }
-.step p { margin: 0; color: var(--muted); font-size: 15px; }
-.snippet { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 12px 14px; font-family: var(--font-mono); font-size: 13px; overflow-x: auto; white-space: pre; }
+/* Steps: one track, three stops */
+.how-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: end; margin-bottom: var(--s-8); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7); position: relative; }
+.steps::before { content: ""; position: absolute; top: 15px; left: 16px; right: 0; height: 1px; background: var(--line); }
+.step { display: grid; gap: var(--s-3); align-content: start; min-width: 0; position: relative; }
+.step .n {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg); border: 1px solid var(--green); color: var(--green);
+  font-family: var(--font-mono); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;
+  margin-bottom: var(--s-3);
+}
+.step h3 { font-size: 22px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; max-width: 36ch; }
+.step p code { font-size: 13.5px; }
+.snippet { margin-top: var(--s-2); background: var(--code-bg); color: var(--code-fg); border-radius: var(--radius-sm); padding: var(--s-3) var(--s-4); font-family: var(--font-mono); font-size: 13px; overflow-x: auto; white-space: pre; }
+@media (max-width: 860px) {
+  .how-head { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-bottom: var(--s-7); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding-left: var(--s-7); }
+  .steps::before { top: 0; bottom: 0; left: 15px; right: auto; width: 1px; height: auto; }
+  .step .n { position: absolute; left: calc(-1 * var(--s-7)); top: -4px; margin: 0; }
+}
 
 /* Showcase */
-.showcase { background: var(--surface); border-block: 1px solid var(--line); }
-.tabs-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
-@media (max-width: 860px) { .tabs-wrap { grid-template-columns: 1fr; } }
-.tablist { display: grid; gap: 8px; }
+.showcase { background: var(--surface); border-block: 1px solid var(--line); padding-block: var(--section); margin-top: var(--section); }
+.showcase-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: start; }
+.showcase-side { display: grid; gap: var(--s-5); position: sticky; top: calc(var(--nav-h) + var(--s-6)); }
+.tablist { display: grid; gap: var(--s-2); margin-top: var(--s-3); }
 .tab {
   text-align: left; font: inherit; color: var(--ink); background: transparent;
-  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; display: grid; gap: 2px;
+  border: 1px solid var(--line); border-radius: 12px; padding: var(--s-3) var(--s-4); cursor: pointer; display: grid; gap: 2px;
+  transition: border-color .2s var(--ease-out), background-color .2s var(--ease-out);
 }
+.tab:hover { border-color: color-mix(in srgb, var(--green) 50%, var(--line)); }
 .tab b { font-family: var(--font-display); font-size: 17px; }
 .tab span { color: var(--muted); font-size: 14px; }
 .tab[aria-selected="true"] { border-color: var(--green); background: var(--green-soft); }
-.panel { background: var(--code-bg); color: var(--code-fg); border-radius: var(--radius); overflow: hidden; min-width: 0; }
-.panel header { padding: 12px 18px; border-bottom: 1px solid #ffffff12; font-family: var(--font-mono); font-size: 12px; color: var(--code-dim); }
-.panel pre { margin: 0; padding: 20px 18px 24px; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
-@media (max-width: 860px) { .tablist { grid-template-columns: repeat(2, 1fr); } }
+.panel { background: var(--code-bg); color: var(--code-fg); border-radius: var(--radius); overflow: hidden; min-width: 0; box-shadow: 0 2px 4px #04100c26, 0 32px 64px -32px #04100c80; }
+.panel header { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-5); border-bottom: 1px solid #ffffff12; font-family: var(--font-mono); font-size: 12px; color: var(--code-dim); }
+.panel header i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff1c; }
+.panel header span { margin-left: var(--s-2); }
+.panel pre { margin: 0; padding: var(--s-5) var(--s-5) var(--s-6); font-family: var(--font-mono); font-size: 14px; line-height: 1.75; overflow-x: auto; min-height: 21em; }
+@media (max-width: 900px) {
+  .showcase-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .showcase-side { position: static; }
+  .tablist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel pre { min-height: 0; }
+}
 
-/* Features */
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-@media (max-width: 920px) { .features { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 580px) { .features { grid-template-columns: 1fr; } }
-.feature { background: var(--surface); padding: 26px; display: grid; gap: 8px; align-content: start; min-width: 0; }
-.feature h3 { font-size: 18px; }
-.feature p { margin: 0; color: var(--muted); font-size: 15px; }
-.feature code { font-family: var(--font-mono); font-size: 13px; background: var(--green-soft); padding: 1px 6px; border-radius: 5px; }
-.types { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; font-family: var(--font-mono); font-size: 13px; }
-.types span { border: 1px solid var(--line); background: var(--surface); padding: 6px 10px; border-radius: 8px; color: var(--muted); }
+/* Features: pinned heading + type mappings beside a spec-sheet list */
+.features-section { padding-block: var(--section); }
+.features-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: start; }
+.features-side { position: sticky; top: calc(var(--nav-h) + var(--s-6)); display: grid; gap: var(--s-6); }
+.types { list-style: none; margin: 0; padding: 0; display: grid; font-family: var(--font-mono); font-size: 13px; border-top: 1px solid var(--line); }
+.types li { display: grid; grid-template-columns: 12ch auto minmax(0, 1fr); gap: var(--s-3); align-items: baseline; padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.types .from { color: var(--muted); }
+.types .arrow { color: var(--green); }
 .types b { color: var(--ink); font-weight: 600; }
-
-/* Links */
-.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-@media (max-width: 860px) { .links { grid-template-columns: 1fr; } }
-.link-group { display: grid; gap: 4px; align-content: start; }
-.link-group h3 { font-size: 14px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-.link-group a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; }
-.link-group a:hover { color: var(--green); }
-.link-group a span { color: var(--muted); }
+.feature-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.feature { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-5); padding-block: var(--s-5); border-top: 1px solid var(--line); }
+.feature:last-child { border-bottom: 1px solid var(--line); }
+.feature h3 { font-size: 18px; line-height: 1.3; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; }
+.feature code { font-size: 13px; background: var(--green-soft); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+  .features-side { position: static; }
+}
+@media (max-width: 560px) {
+  .feature { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+}
 
 /* Closing */
-.closing { text-align: left; }
-.closing .box { background: var(--code-bg); color: #E5EFEB; border-radius: 20px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
-@media (max-width: 760px) { .closing .box { grid-template-columns: 1fr; } }
+.closing .box { background: var(--code-bg); color: #E5EFEB; border-radius: 20px; padding: clamp(var(--s-6), 6vw, var(--s-8)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-6); align-items: center; position: relative; overflow: hidden; }
 .closing h2 { color: #F3F7F5; }
-.closing p { color: #A9BDB5; margin: 12px 0 0; max-width: 52ch; }
-.closing img { width: 120px; height: auto; }
-.closing .cta { margin-top: 24px; }
+.closing p { color: #A9BDB5; margin: var(--s-3) 0 0; max-width: 52ch; }
+.closing img { width: clamp(96px, 14vw, 160px); height: auto; }
+.closing .cta { margin-top: var(--s-6); }
 .closing .btn-primary { background: #34E0A1; color: #06140F; }
 .closing .btn-primary:hover { background: #F3F7F5; }
 .closing .btn-ghost { background: transparent; color: #E5EFEB; border-color: #ffffff2e; }
+.closing .btn-ghost:hover { border-color: #34E0A1; }
+@media (max-width: 680px) { .closing .box { grid-template-columns: minmax(0, 1fr); } .closing img { order: -1; } }
 
-footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--ink); }
+/* Footer: resource index + author */
+.site-footer { margin-top: var(--section); border-top: 1px solid var(--line); background: var(--surface); padding-block: var(--s-9) var(--s-7); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 4fr) repeat(3, minmax(0, 3fr)); gap: var(--s-7); }
+.footer-grid h2 { font-size: clamp(26px, 3vw, 32px); }
+.link-group { display: grid; align-content: start; }
+.link-group h3 { font-size: 15px; font-weight: 700; margin-bottom: var(--s-3); letter-spacing: -0.01em; }
+.link-group a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-2) 0; text-decoration: none; color: var(--muted); font-size: 15px; transition: color .2s var(--ease-out); }
+.link-group a .icon { opacity: .55; transition: transform .25s var(--ease-out), opacity .2s; }
+.link-group a:hover { color: var(--ink); }
+.link-group a:hover .icon { opacity: 1; transform: translateX(2px); }
+.link-group a:hover .icon.ext { transform: translate(2px, -2px); }
+.footer-base { margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+.footer-base nav { display: flex; gap: var(--s-5); flex-wrap: wrap; }
+.footer-base a { text-decoration: none; }
+.footer-base a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 960px) { .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-grid > h2 { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .footer-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5V4.5A1.5 1.5 0 0 1 4.5 3h6"/></symbol>
+</svg>
+
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Supadart home">
-      <img class="light-logo" src="assets/logo.svg" alt="supadart" width="143" height="32">
-      <img class="dark-logo" src="assets/logo-dark.svg" alt="supadart" width="143" height="32">
-    </a>
+    <div class="brand-row">
+      <a class="brand" href="./" aria-label="Supadart home">
+        <img class="light-logo" src="assets/logo.svg" alt="supadart" width="143" height="32">
+        <img class="dark-logo" src="assets/logo-dark.svg" alt="supadart" width="143" height="32">
+      </a>
+      <span class="tagline">Supabase × Dart code generator</span>
+    </div>
     <nav class="nav-links" aria-label="Main">
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#features">Features</a>
@@ -268,12 +334,11 @@ footer a:hover { color: var(--ink); }
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <div class="eyebrow">Supabase × Dart code generator</div>
         <h1>Your Supabase schema, <em>typed</em> in Dart.</h1>
         <p class="lede">Supadart reads your database and writes the Dart and Flutter classes for you: models, insert and update helpers, enums, and a typed client. Run one command whenever the schema changes.</p>
         <div class="install">
           <code><span class="prompt">$</span>dart pub global activate supadart</code>
-          <button class="copy" type="button" id="copy-install" data-copy="dart pub global activate supadart">Copy</button>
+          <button class="copy" type="button" id="copy-install" data-copy="dart pub global activate supadart"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
         </div>
         <div class="cta">
           <a class="btn btn-primary" href="https://github.com/mmvergara/supadart#generating-dart-classes">Get started</a>
@@ -317,146 +382,135 @@ footer a:hover { color: var(--ink); }
     </div>
   </section>
 
-  <section id="how">
+  <section id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">How it works</div>
-        <h2>From table to typed query in three steps</h2>
+      <div class="how-head">
+        <h2 id="how-title">From table to typed query in three steps</h2>
       </div>
-      <div class="steps">
-        <article class="step">
-          <span class="n">01</span>
+      <ol class="steps">
+        <li class="step">
+          <span class="n" aria-hidden="true">1</span>
           <h3>Install the CLI</h3>
           <p>Supadart is a Dart package. Activate it once and it's on your path.</p>
           <div class="snippet">dart pub global activate supadart</div>
-        </article>
-        <article class="step">
-          <span class="n">02</span>
+        </li>
+        <li class="step">
+          <span class="n" aria-hidden="true">2</span>
           <h3>Point it at your project</h3>
           <p>Use your project URL and secret key. Keep the key in a gitignored <code>.env</code> and never ship it in your app.</p>
           <div class="snippet">supadart --url &lt;url&gt; --key &lt;secret&gt;</div>
-        </article>
-        <article class="step">
-          <span class="n">03</span>
+        </li>
+        <li class="step">
+          <span class="n" aria-hidden="true">3</span>
           <h3>Query with real types</h3>
           <p>Import the generated file. Tables, columns and rows are Dart types your editor can complete and check.</p>
           <div class="snippet">supabase.books.select()</div>
-        </article>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="showcase">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">In your code</div>
-        <h2>Write queries your compiler understands</h2>
+  <section class="showcase" aria-labelledby="showcase-title">
+    <div class="wrap showcase-grid">
+      <div class="showcase-side">
+        <h2 id="showcase-title">Write queries your compiler understands</h2>
         <p class="lede">The generated helpers know which columns are required, which are optional, and what type each one is.</p>
-      </div>
-      <div class="tabs-wrap">
         <div class="tablist" role="tablist" aria-label="Query examples">
           <button class="tab" role="tab" id="tab-fetch" aria-controls="panel" aria-selected="true" data-tab="fetch"><b>Fetch</b><span>Rows come back as model objects</span></button>
           <button class="tab" role="tab" id="tab-insert" aria-controls="panel" aria-selected="false" data-tab="insert"><b>Insert</b><span>Required columns are required</span></button>
           <button class="tab" role="tab" id="tab-update" aria-controls="panel" aria-selected="false" data-tab="update"><b>Update</b><span>Only the fields you pass</span></button>
           <button class="tab" role="tab" id="tab-enums" aria-controls="panel" aria-selected="false" data-tab="enums"><b>Enums</b><span>Read from your database</span></button>
         </div>
-        <div class="panel" role="tabpanel" id="panel" aria-labelledby="tab-fetch">
-          <header id="panel-file">fetch.dart</header>
-          <pre id="panel-code"></pre>
-        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="panel" aria-labelledby="tab-fetch">
+        <header><i></i><i></i><i></i><span id="panel-file">fetch.dart</span></header>
+        <pre id="panel-code"></pre>
       </div>
     </div>
   </section>
 
-  <section id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Features</div>
-        <h2>Everything a model layer needs, generated</h2>
+  <section id="features" class="features-section" aria-labelledby="features-title">
+    <div class="wrap features-grid">
+      <div class="features-side">
+        <h2 id="features-title">Everything a model layer needs, generated</h2>
+        <ul class="types" aria-label="Example type mappings">
+          <li><span class="from">int8</span><span class="arrow" aria-hidden="true">→</span><b>BigInt</b></li>
+          <li><span class="from">numeric</span><span class="arrow" aria-hidden="true">→</span><b>num</b></li>
+          <li><span class="from">timestamptz</span><span class="arrow" aria-hidden="true">→</span><b>DateTime</b></li>
+          <li><span class="from">interval</span><span class="arrow" aria-hidden="true">→</span><b>Duration</b></li>
+          <li><span class="from">jsonb</span><span class="arrow" aria-hidden="true">→</span><b>Map or your model</b></li>
+          <li><span class="from">enum</span><span class="arrow" aria-hidden="true">→</span><b>Dart enum</b></li>
+          <li><span class="from">text[]</span><span class="arrow" aria-hidden="true">→</span><b>List&lt;String&gt;</b></li>
+          <li><span class="from">geometry</span><span class="arrow" aria-hidden="true">→</span><b>PostGIS types</b></li>
+        </ul>
       </div>
-      <div class="features">
-        <div class="feature"><h3>Immutable classes</h3><p>Every table and view becomes a class with <code>fromJson</code>, <code>toJson</code> and <code>copyWith</code>.</p></div>
-        <div class="feature"><h3>Typed client</h3><p>Tables become getters on your client, so <code>supabase.books</code> replaces <code>from('books')</code>.</p></div>
-        <div class="feature"><h3>Insert and update helpers</h3><p>Required and optional columns come straight from your schema, defaults and identity columns included.</p></div>
-        <div class="feature"><h3>Enums from your database</h3><p>Postgres enums become Dart enums that keep each label in <code>.value</code>.</p></div>
-        <div class="feature"><h3>Multiple schemas</h3><p>Generate from <code>public</code> and any other exposed schema in one run.</p></div>
-        <div class="feature"><h3>Typed JSONB</h3><p>Map a JSONB column to your own Dart model instead of a loose map.</p></div>
-        <div class="feature"><h3>Storage buckets</h3><p>Each bucket becomes a getter, like <code>supabase.storage.avatars</code>.</p></div>
-        <div class="feature"><h3>Column selection</h3><p>Select only the columns you need and still get a typed object back.</p></div>
-        <div class="feature"><h3>Dart or Flutter</h3><p>Pick Flutter or pure Dart imports, and one file or one file per class.</p></div>
-      </div>
-      <div class="types" aria-label="Example type mappings">
-        <span>int8 → <b>BigInt</b></span>
-        <span>numeric → <b>num</b></span>
-        <span>timestamptz → <b>DateTime</b></span>
-        <span>interval → <b>Duration</b></span>
-        <span>jsonb → <b>Map or your model</b></span>
-        <span>enum → <b>Dart enum</b></span>
-        <span>text[] → <b>List&lt;String&gt;</b></span>
-        <span>geometry → <b>PostGIS types</b></span>
-      </div>
+      <ul class="feature-list">
+        <li class="feature"><h3>Immutable classes</h3><p>Every table and view becomes a class with <code>fromJson</code>, <code>toJson</code> and <code>copyWith</code>.</p></li>
+        <li class="feature"><h3>Typed client</h3><p>Tables become getters on your client, so <code>supabase.books</code> replaces <code>from('books')</code>.</p></li>
+        <li class="feature"><h3>Insert and update helpers</h3><p>Required and optional columns come straight from your schema, defaults and identity columns included.</p></li>
+        <li class="feature"><h3>Enums from your database</h3><p>Postgres enums become Dart enums that keep each label in <code>.value</code>.</p></li>
+        <li class="feature"><h3>Multiple schemas</h3><p>Generate from <code>public</code> and any other exposed schema in one run.</p></li>
+        <li class="feature"><h3>Typed JSONB</h3><p>Map a JSONB column to your own Dart model instead of a loose map.</p></li>
+        <li class="feature"><h3>Storage buckets</h3><p>Each bucket becomes a getter, like <code>supabase.storage.avatars</code>.</p></li>
+        <li class="feature"><h3>Column selection</h3><p>Select only the columns you need and still get a typed object back.</p></li>
+        <li class="feature"><h3>Dart or Flutter</h3><p>Pick Flutter or pure Dart imports, and one file or one file per class.</p></li>
+      </ul>
     </div>
   </section>
 
-  <section id="links">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Resources</div>
-        <h2>Learn more</h2>
-      </div>
-      <div class="links">
-        <div class="link-group">
-          <h3>Docs (README)</h3>
-          <a href="https://github.com/mmvergara/supadart#generating-dart-classes">Getting started <span>→</span></a>
-          <a href="https://github.com/mmvergara/supadart#example-usage">Example usage <span>→</span></a>
-          <a href="https://github.com/mmvergara/supadart#working-with-enums">Enums <span>→</span></a>
-          <a href="https://github.com/mmvergara/supadart#working-with-multiple-schemas">Multiple schemas <span>→</span></a>
-          <a href="https://github.com/mmvergara/supadart#working-with-jsonb-custom-types">JSONB custom types <span>→</span></a>
-          <a href="https://github.com/mmvergara/supadart#conversion-table-">Type conversion table <span>→</span></a>
-        </div>
-        <div class="link-group">
-          <h3>Project</h3>
-          <a href="https://pub.dev/packages/supadart">pub.dev package <span>↗</span></a>
-          <a href="https://github.com/mmvergara/supadart">GitHub repository <span>↗</span></a>
-          <a href="https://github.com/mmvergara/supadart/blob/main/CHANGELOG.md">Changelog <span>↗</span></a>
-          <a href="https://github.com/mmvergara/supadart/issues">Report an issue <span>↗</span></a>
-        </div>
-        <div class="link-group">
-          <h3>Supabase</h3>
-          <a href="https://supabase.com/docs/reference/dart/introduction">Supabase Dart reference <span>↗</span></a>
-          <a href="https://supabase.com/docs/guides/getting-started/quickstarts/flutter">Flutter quickstart <span>↗</span></a>
-          <a href="https://supabase.com/docs/guides/api/using-custom-schemas">Exposing custom schemas <span>↗</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="closing">
+  <section class="closing" aria-labelledby="closing-title">
     <div class="wrap">
       <div class="box">
         <div>
-          <h2>Stop hand-writing models.</h2>
+          <h2 id="closing-title">Stop hand-writing models.</h2>
           <p>Supadart is free and open source under the MIT license. Generate your classes in under a minute.</p>
           <div class="cta">
             <a class="btn btn-primary" href="https://github.com/mmvergara/supadart#generating-dart-classes">Get started</a>
             <a class="btn btn-ghost" href="https://github.com/mmvergara/supadart">Star on GitHub</a>
           </div>
         </div>
-        <img src="assets/logo-mark.svg" alt="" width="120" height="120">
+        <img src="assets/logo-mark.svg" alt="" width="160" height="160">
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-footer" id="links">
   <div class="wrap">
-    <span>Built by <a href="https://markvergara.dev/">Mark Vergara</a>. MIT licensed.</span>
-    <nav aria-label="Author">
-      <a href="https://markvergara.dev/">Website</a>
-      <a href="https://github.com/mmvergara">GitHub</a>
-      <a href="https://x.com/itscrownie">X</a>
-      <a href="https://www.linkedin.com/in/mark-matthew-vergara/">LinkedIn</a>
-    </nav>
+    <div class="footer-grid">
+      <h2>Learn more</h2>
+      <nav class="link-group" aria-label="Docs">
+        <h3>Docs (README)</h3>
+        <a href="https://github.com/mmvergara/supadart#generating-dart-classes">Getting started <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart#example-usage">Example usage <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart#working-with-enums">Enums <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart#working-with-multiple-schemas">Multiple schemas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart#working-with-jsonb-custom-types">JSONB custom types <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart#conversion-table-">Type conversion table <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
+      <nav class="link-group" aria-label="Project">
+        <h3>Project</h3>
+        <a href="https://pub.dev/packages/supadart">pub.dev package <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart">GitHub repository <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart/blob/main/CHANGELOG.md">Changelog <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a href="https://github.com/mmvergara/supadart/issues">Report an issue <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </nav>
+      <nav class="link-group" aria-label="Supabase">
+        <h3>Supabase</h3>
+        <a href="https://supabase.com/docs/reference/dart/introduction">Supabase Dart reference <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a href="https://supabase.com/docs/guides/getting-started/quickstarts/flutter">Flutter quickstart <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a href="https://supabase.com/docs/guides/api/using-custom-schemas">Exposing custom schemas <svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>Built by <a href="https://markvergara.dev/">Mark Vergara</a>. MIT licensed.</span>
+      <nav aria-label="Author">
+        <a href="https://markvergara.dev/">Website</a>
+        <a href="https://github.com/mmvergara">GitHub</a>
+        <a href="https://x.com/itscrownie">X</a>
+        <a href="https://www.linkedin.com/in/mark-matthew-vergara/">LinkedIn</a>
+      </nav>
+    </div>
   </div>
 </footer>
 
@@ -525,10 +579,11 @@ tabs.forEach((t, i) => {
 show("fetch");
 
 document.querySelectorAll(".copy").forEach(btn => {
+  const label = btn.querySelector("span");
   btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
-    catch { btn.textContent = "Select it"; }
-    setTimeout(() => (btn.textContent = "Copy"), 1600);
+    try { await navigator.clipboard.writeText(btn.dataset.copy); label.textContent = "Copied"; }
+    catch { label.textContent = "Select it"; }
+    setTimeout(() => (label.textContent = "Copy"), 1600);
   });
 });
 </script>
