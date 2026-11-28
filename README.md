@@ -4,6 +4,10 @@
 [![Runtime Test](https://github.com/mmvergara/supadart/actions/workflows/dart.yml/badge.svg)](https://github.com/mmvergara/supadart/actions/workflows/dart.yml)
 [![GitHub License](https://img.shields.io/github/license/mmvergara/supadart)](https://github.com/mmvergara/supadart/blob/main/LICENSE)
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mmvergara/supadart/main/assets/logo.svg" alt="supadart" width="420"/>
+</p>
+
 # Supadart 🎯
 
 Typesafe Supabase Flutter Queries <br/>

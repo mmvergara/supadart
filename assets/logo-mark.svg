@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="db" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34E0A1"/>
+      <stop offset="1" stop-color="#0E9F6E"/>
+    </linearGradient>
+    <linearGradient id="dart" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1D6FE0"/>
+      <stop offset="1" stop-color="#4FA3FF"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#db)">
+    <path d="M28 150 a80 26 0 0 0 160 0 v28 a80 26 0 0 1 -160 0 z"/>
+    <path d="M28 194 a80 26 0 0 0 160 0 v22 a80 26 0 0 1 -160 0 z"/>
+    <ellipse cx="108" cy="134" rx="80" ry="26"/>
+  </g>
+  <ellipse cx="108" cy="134" rx="52" ry="17" fill="none" stroke="#0B2540" stroke-width="8"/>
+  <ellipse cx="108" cy="134" rx="20" ry="6.5" fill="#0B2540"/>
+  <g transform="rotate(-48 108 132)">
+    <path d="M96 132 L128 115 L124 132 L128 149 Z" fill="url(#dart)"/>
+    <rect x="120" y="126.5" width="112" height="11" rx="5.5" fill="url(#dart)"/>
+    <path d="M196 128 L218 104 L240 104 L224 128 Z" fill="#4FA3FF"/>
+    <path d="M196 136 L218 160 L240 160 L224 136 Z" fill="#4FA3FF"/>
+  </g>
+</svg>
