@@ -1,3 +1,8 @@
+## 2.1.1
+
+- Updated the README and pub.dev package page (new intro, logo, and homepage link).
+- Bumped development dependencies (`supabase` 2.16.5, `test` 1.33.0) and CI actions (`dart-lang/setup-dart` 1.8.2, `supabase/setup-cli` v3). No changes to generated code.
+
 ## 2.1.0
 
 - Generate models from schemas other than `public` ([#88](https://github.com/mmvergara/supadart/issues/88)). Set `schemas: [public, inventory]` in `supadart.yaml` or pass `--schema public,inventory`. Each schema is fetched through PostgREST's `Accept-Profile` header and must be exposed through the Data API; supadart explains when one is not. The first schema keeps plain names, the others are prefixed (`InventoryItems`, `INVENTORY_MOOD`, `supabase.inventory_items`), and generation stops with a list of clashes if two tables or enums would still share a name.
