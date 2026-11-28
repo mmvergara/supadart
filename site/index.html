@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Supadart: Typesafe Supabase models for Dart and Flutter</title>
-<meta name="description" content="Supadart reads your Supabase schema and generates typesafe Dart and Flutter classes: models, insert and update helpers, enums, and a typed client. One command, no hand-written models.">
+<meta name="description" content="Supadart generates typesafe Dart and Flutter classes from your Supabase schema: models, insert and update helpers, enums and a typed client, in one command.">
 <link rel="canonical" href="https://mmvergara.github.io/supadart/">
 <meta name="theme-color" content="#0E9F6E">
 
@@ -31,17 +31,51 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Supadart",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Windows, macOS, Linux",
-  "description": "A Dart CLI that generates typesafe Dart and Flutter classes from your Supabase database schema.",
-  "url": "https://mmvergara.github.io/supadart/",
-  "downloadUrl": "https://pub.dev/packages/supadart",
-  "codeRepository": "https://github.com/mmvergara/supadart",
-  "license": "https://github.com/mmvergara/supadart/blob/main/LICENSE",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Person", "name": "Mark Vergara", "url": "https://markvergara.dev/" }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mmvergara.github.io/supadart/#website",
+      "url": "https://mmvergara.github.io/supadart/",
+      "name": "Supadart",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://markvergara.dev/#person" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://mmvergara.github.io/supadart/#software",
+      "name": "Supadart",
+      "alternateName": "supadart",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Code generator",
+      "operatingSystem": "Windows, macOS, Linux",
+      "softwareRequirements": "Dart SDK",
+      "description": "An open-source command-line tool that generates typesafe Dart and Flutter model classes, enums and a typed Supabase client from your Supabase database schema.",
+      "keywords": "Supabase, Dart, Flutter, code generator, PostgreSQL, PostgREST, type safety, models",
+      "url": "https://mmvergara.github.io/supadart/",
+      "image": "https://mmvergara.github.io/supadart/og.png",
+      "downloadUrl": "https://pub.dev/packages/supadart",
+      "installUrl": "https://pub.dev/packages/supadart/install",
+      "license": "https://github.com/mmvergara/supadart/blob/main/LICENSE",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "sameAs": [
+        "https://github.com/mmvergara/supadart",
+        "https://pub.dev/packages/supadart"
+      ],
+      "author": { "@id": "https://markvergara.dev/#person" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://markvergara.dev/#person",
+      "name": "Mark Vergara",
+      "url": "https://markvergara.dev/",
+      "sameAs": [
+        "https://github.com/mmvergara",
+        "https://x.com/itscrownie",
+        "https://www.linkedin.com/in/mark-matthew-vergara/"
+      ]
+    }
+  ]
 }
 </script>
 
@@ -270,6 +304,29 @@ code { font-family: var(--font-mono); }
   .feature { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
 }
 
+/* What is */
+.what { padding-top: var(--s-2); }
+.what-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: start; padding-top: var(--s-8); border-top: 1px solid var(--line); }
+.what-body { display: grid; gap: var(--s-4); }
+.what-body p { margin: 0; color: var(--muted); font-size: 17px; max-width: 64ch; }
+.what-body strong { color: var(--ink); font-weight: 600; }
+.what-body code, .qa code { font-size: .88em; background: var(--green-soft); padding: 1px 6px; border-radius: 5px; color: var(--ink); }
+#how { padding-top: var(--section); }
+@media (max-width: 900px) { .what-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+
+/* FAQ */
+.faq { padding-bottom: var(--section); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8); align-items: start; }
+.faq-grid > h2 { position: sticky; top: calc(var(--nav-h) + var(--s-6)); }
+.faq-list { display: grid; }
+.qa { padding-block: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); }
+.qa:last-child { border-bottom: 1px solid var(--line); }
+.qa h3 { font-size: 19px; line-height: 1.3; }
+.qa p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 68ch; }
+.qa a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--green); }
+.qa a:hover { color: var(--green); }
+@media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } .faq-grid > h2 { position: static; } }
+
 /* Closing */
 .closing .box { background: var(--code-bg); color: #E5EFEB; border-radius: 20px; padding: clamp(var(--s-6), 6vw, var(--s-8)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-6); align-items: center; position: relative; overflow: hidden; }
 .closing h2 { color: #F3F7F5; }
@@ -321,6 +378,7 @@ code { font-family: var(--font-mono); }
     <nav class="nav-links" aria-label="Main">
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#features">Features</a>
+      <a class="opt" href="#faq">FAQ</a>
       <a class="opt" href="https://github.com/mmvergara/supadart#readme">Docs</a>
       <a class="gh" href="https://github.com/mmvergara/supadart">
         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -345,9 +403,9 @@ code { font-family: var(--font-mono); }
           <a class="btn btn-ghost" href="https://pub.dev/packages/supadart">View on pub.dev</a>
         </div>
         <div class="badges">
-          <img src="https://img.shields.io/pub/v/supadart?color=0E9F6E" alt="pub.dev version" height="20" loading="lazy">
-          <img src="https://img.shields.io/github/stars/mmvergara/supadart?color=1D6FE0" alt="GitHub stars" height="20" loading="lazy">
-          <img src="https://img.shields.io/pub/points/supadart" alt="pub points" height="20" loading="lazy">
+          <img src="https://img.shields.io/pub/v/supadart?color=0E9F6E" alt="pub.dev version" width="76" height="20">
+          <img src="https://img.shields.io/github/stars/mmvergara/supadart?color=1D6FE0" alt="GitHub stars" width="88" height="20">
+          <img src="https://img.shields.io/pub/points/supadart" alt="pub points" width="100" height="20">
         </div>
       </div>
 
@@ -378,6 +436,16 @@ code { font-family: var(--font-mono); }
     .select()
     .withConverter(<span class="t">Books</span>.converter);</pre>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" class="what" aria-labelledby="what-title">
+    <div class="wrap what-grid">
+      <h2 id="what-title">What is Supadart?</h2>
+      <div class="what-body">
+        <p><strong>Supadart is an open-source command-line tool that generates Dart and Flutter model classes from a Supabase database.</strong> It reads the OpenAPI schema that Supabase's Data API (PostgREST) publishes for your project and turns every table and view into an immutable Dart class with JSON serialization, insert and update helpers, and constants for each column name. It also turns your Postgres enums into Dart enums and adds typed getters for your tables and storage buckets to the Supabase client.</p>
+        <p>Because the classes come from the live schema, your Dart code and your database stay in step. When a column is added, renamed or made nullable, run <code>supadart</code> again and the Dart analyzer points to every place that needs to change. Supadart is published on pub.dev under the MIT license and works with hosted Supabase projects and local Supabase stacks.</p>
       </div>
     </div>
   </section>
@@ -416,15 +484,60 @@ code { font-family: var(--font-mono); }
         <h2 id="showcase-title">Write queries your compiler understands</h2>
         <p class="lede">The generated helpers know which columns are required, which are optional, and what type each one is.</p>
         <div class="tablist" role="tablist" aria-label="Query examples">
-          <button class="tab" role="tab" id="tab-fetch" aria-controls="panel" aria-selected="true" data-tab="fetch"><b>Fetch</b><span>Rows come back as model objects</span></button>
-          <button class="tab" role="tab" id="tab-insert" aria-controls="panel" aria-selected="false" data-tab="insert"><b>Insert</b><span>Required columns are required</span></button>
-          <button class="tab" role="tab" id="tab-update" aria-controls="panel" aria-selected="false" data-tab="update"><b>Update</b><span>Only the fields you pass</span></button>
-          <button class="tab" role="tab" id="tab-enums" aria-controls="panel" aria-selected="false" data-tab="enums"><b>Enums</b><span>Read from your database</span></button>
+          <button class="tab" role="tab" id="tab-fetch" aria-controls="panel-fetch" aria-selected="true" data-tab="fetch"><b>Fetch</b><span>Rows come back as model objects</span></button>
+          <button class="tab" role="tab" id="tab-insert" aria-controls="panel-insert" aria-selected="false" data-tab="insert"><b>Insert</b><span>Required columns are required</span></button>
+          <button class="tab" role="tab" id="tab-update" aria-controls="panel-update" aria-selected="false" data-tab="update"><b>Update</b><span>Only the fields you pass</span></button>
+          <button class="tab" role="tab" id="tab-enums" aria-controls="panel-enums" aria-selected="false" data-tab="enums"><b>Enums</b><span>Read from your database</span></button>
         </div>
       </div>
-      <div class="panel" role="tabpanel" id="panel" aria-labelledby="tab-fetch">
-        <header><i></i><i></i><i></i><span id="panel-file">fetch.dart</span></header>
-        <pre id="panel-code"></pre>
+      <div class="panels">
+      <div class="panel" role="tabpanel" id="panel-fetch" aria-labelledby="tab-fetch" tabindex="0">
+        <header><i></i><i></i><i></i><span>fetch.dart</span></header>
+<pre><span class="c">// books is a List&lt;Books&gt;</span>
+<span class="k">final</span> books = <span class="k">await</span> supabase.books
+    .select()
+    .withConverter(<span class="t">Books</span>.converter);
+
+<span class="c">// book is a single Books</span>
+<span class="k">final</span> book = <span class="k">await</span> supabase.books
+    .select()
+    .eq(<span class="t">Books</span>.c_id, <span class="s">1</span>)
+    .single()
+    .withConverter(<span class="t">Books</span>.converterSingle);</pre>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-insert" aria-labelledby="tab-insert" tabindex="0" hidden>
+        <header><i></i><i></i><i></i><span>insert.dart</span></header>
+<pre><span class="c">// name and price are required, description is optional</span>
+<span class="k">await</span> supabase.books.insert(
+  <span class="t">Books</span>.insert(
+    name: <span class="s">'Learn Flutter'</span>,
+    description: <span class="s">'Endless brackets and braces'</span>,
+    price: <span class="s">2</span>,
+  ),
+);</pre>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-update" aria-labelledby="tab-update" tabindex="0" hidden>
+        <header><i></i><i></i><i></i><span>update.dart</span></header>
+<pre><span class="c">// only the fields you pass are sent</span>
+<span class="k">await</span> supabase.books
+    .update(<span class="t">Books</span>.update(name: <span class="s">'New Book Name'</span>))
+    .eq(<span class="t">Books</span>.c_id, <span class="s">1</span>);
+
+<span class="k">await</span> supabase.books.delete().eq(<span class="t">Books</span>.c_id, <span class="s">1</span>);</pre>
+      </div>
+      <div class="panel" role="tabpanel" id="panel-enums" aria-labelledby="tab-enums" tabindex="0" hidden>
+        <header><i></i><i></i><i></i><span>enums.dart</span></header>
+<pre><span class="c">// from: create type mood as enum ('happy', 'sad', 'neutral');</span>
+
+<span class="k">await</span> supabase.enum_types.insert(
+  <span class="t">EnumTypes</span>.insert(mood: <span class="t">MOOD</span>.happy),
+);
+
+<span class="k">final</span> happy = <span class="k">await</span> supabase.enum_types
+    .select()
+    .eq(<span class="t">EnumTypes</span>.c_mood, <span class="t">MOOD</span>.happy.value)
+    .withConverter(<span class="t">EnumTypes</span>.converter);</pre>
+      </div>
       </div>
     </div>
   </section>
@@ -445,7 +558,7 @@ code { font-family: var(--font-mono); }
         </ul>
       </div>
       <ul class="feature-list">
-        <li class="feature"><h3>Immutable classes</h3><p>Every table and view becomes a class with <code>fromJson</code>, <code>toJson</code> and <code>copyWith</code>.</p></li>
+        <li class="feature"><h3>Immutable classes</h3><p>Every table and view becomes a class with <code>fromJson</code> and <code>toJson</code>, plus an optional <code>copyWith</code>.</p></li>
         <li class="feature"><h3>Typed client</h3><p>Tables become getters on your client, so <code>supabase.books</code> replaces <code>from('books')</code>.</p></li>
         <li class="feature"><h3>Insert and update helpers</h3><p>Required and optional columns come straight from your schema, defaults and identity columns included.</p></li>
         <li class="feature"><h3>Enums from your database</h3><p>Postgres enums become Dart enums that keep each label in <code>.value</code>.</p></li>
@@ -455,6 +568,42 @@ code { font-family: var(--font-mono); }
         <li class="feature"><h3>Column selection</h3><p>Select only the columns you need and still get a typed object back.</p></li>
         <li class="feature"><h3>Dart or Flutter</h3><p>Pick Flutter or pure Dart imports, and one file or one file per class.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq-list">
+        <div class="qa">
+          <h3>Which Supabase API key does Supadart need?</h3>
+          <p>A secret key (<code>sb_secret_…</code>) or the legacy <code>service_role</code> key. Since April 8, 2026, hosted Supabase projects no longer serve the schema to anon or publishable keys. Keep the key in a gitignored <code>.env</code> file and never ship it in your app. Local Supabase stacks still accept the anon key.</p>
+        </div>
+        <div class="qa">
+          <h3>Does Supadart work without Flutter?</h3>
+          <p>Yes. Set <code>dart: true</code> in <code>supadart.yaml</code> and the generated files import <code>package:supabase</code> instead of <code>supabase_flutter</code>, so they work in server-side and command-line Dart projects.</p>
+        </div>
+        <div class="qa">
+          <h3>Which Postgres types are supported?</h3>
+          <p>All of Supabase's major types and their arrays: <code>int2</code>, <code>int4</code> and <code>int8</code> (as <code>BigInt</code>), floats and <code>numeric</code>, <code>text</code>, <code>varchar</code> and <code>uuid</code>, <code>json</code> and <code>jsonb</code>, date, time and timestamp types (as <code>DateTime</code>), <code>interval</code> (as <code>Duration</code>), booleans and enums. PostGIS geometry is supported through the geobase package. See the <a href="https://github.com/mmvergara/supadart#conversion-table-">full conversion table</a>.</p>
+        </div>
+        <div class="qa">
+          <h3>Can I generate models for schemas other than public?</h3>
+          <p>Yes. Pass <code>--schema public,inventory</code> or list the schemas under <code>schemas</code> in <code>supadart.yaml</code>. Each schema must be exposed through the Data API. The first keeps plain class names and the others get a prefix, so <code>inventory.items</code> becomes <code>InventoryItems</code>.</p>
+        </div>
+        <div class="qa">
+          <h3>What happens when my database schema changes?</h3>
+          <p>Run <code>supadart</code> again. It regenerates the classes from the current schema, and the Dart analyzer flags every query and constructor that no longer matches. Running it after each migration keeps your models current.</p>
+        </div>
+        <div class="qa">
+          <h3>Do I need build_runner or annotations?</h3>
+          <p>No. Supadart is a standalone CLI that writes plain Dart files. There is no <code>build_runner</code> step and nothing to annotate. The generated files are ordinary code you can read and commit.</p>
+        </div>
+        <div class="qa">
+          <h3>Is Supadart free?</h3>
+          <p>Yes. Supadart is open source under the MIT license. The code is on <a href="https://github.com/mmvergara/supadart">GitHub</a> and the package is on <a href="https://pub.dev/packages/supadart">pub.dev</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -515,55 +664,13 @@ code { font-family: var(--font-mono); }
 </footer>
 
 <script>
-const examples = {
-  fetch: ["fetch.dart", `<span class="c">// books is a List&lt;Books&gt;</span>
-<span class="k">final</span> books = <span class="k">await</span> supabase.books
-    .select()
-    .withConverter(<span class="t">Books</span>.converter);
-
-<span class="c">// book is a single Books</span>
-<span class="k">final</span> book = <span class="k">await</span> supabase.books
-    .select()
-    .eq(<span class="t">Books</span>.c_id, <span class="s">1</span>)
-    .single()
-    .withConverter(<span class="t">Books</span>.converterSingle);`],
-  insert: ["insert.dart", `<span class="c">// name and price are required, description is optional</span>
-<span class="k">await</span> supabase.books.insert(
-  <span class="t">Books</span>.insert(
-    name: <span class="s">'Learn Flutter'</span>,
-    description: <span class="s">'Endless brackets and braces'</span>,
-    price: <span class="s">2</span>,
-  ),
-);`],
-  update: ["update.dart", `<span class="c">// only the fields you pass are sent</span>
-<span class="k">await</span> supabase.books
-    .update(<span class="t">Books</span>.update(name: <span class="s">'New Book Name'</span>))
-    .eq(<span class="t">Books</span>.c_id, <span class="s">1</span>);
-
-<span class="k">await</span> supabase.books.delete().eq(<span class="t">Books</span>.c_id, <span class="s">1</span>);`],
-  enums: ["enums.dart", `<span class="c">// from: create type mood as enum ('happy', 'sad', 'neutral');</span>
-
-<span class="k">await</span> supabase.enum_types.insert(
-  <span class="t">EnumTypes</span>.insert(mood: <span class="t">MOOD</span>.happy),
-);
-
-<span class="k">final</span> happy = <span class="k">await</span> supabase.enum_types
-    .select()
-    .eq(<span class="t">EnumTypes</span>.c_mood, <span class="t">MOOD</span>.happy.value)
-    .withConverter(<span class="t">EnumTypes</span>.converter);`],
-};
-
 const tabs = [...document.querySelectorAll(".tab")];
-const panel = document.getElementById("panel");
 function show(name) {
-  const [file, code] = examples[name];
-  document.getElementById("panel-file").textContent = file;
-  document.getElementById("panel-code").innerHTML = code;
   tabs.forEach(t => {
     const on = t.dataset.tab === name;
     t.setAttribute("aria-selected", String(on));
     t.tabIndex = on ? 0 : -1;
-    if (on) panel.setAttribute("aria-labelledby", t.id);
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
   });
 }
 tabs.forEach((t, i) => {

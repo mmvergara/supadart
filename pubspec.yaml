@@ -5,7 +5,7 @@ description: >-
 version: 2.1.0
 
 repository: https://github.com/mmvergara/supadart
-homepage: https://github.com/mmvergara/supadart
+homepage: https://mmvergara.github.io/supadart/
 issue_tracker: https://github.com/mmvergara/supadart/issues
 documentation: https://github.com/mmvergara/supadart
 topics: [cli, generator, supabase, schema, class]
