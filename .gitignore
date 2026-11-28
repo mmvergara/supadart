@@ -17,3 +17,4 @@ config.yaml
 
 # Output when running the CLI in this repo (not the package's lib/)
 lib/models/
+site/assets/

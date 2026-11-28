@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supadart: Typesafe Supabase models for Dart and Flutter</title>
+<meta name="description" content="Supadart reads your Supabase schema and generates typesafe Dart and Flutter classes: models, insert and update helpers, enums, and a typed client. One command, no hand-written models.">
+<link rel="canonical" href="https://mmvergara.github.io/supadart/">
+<meta name="theme-color" content="#0E9F6E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Supadart">
+<meta property="og:title" content="Supadart: Typesafe Supabase models for Dart and Flutter">
+<meta property="og:description" content="Generate Dart and Flutter classes from your Supabase schema with one command.">
+<meta property="og:url" content="https://mmvergara.github.io/supadart/">
+<meta property="og:image" content="https://mmvergara.github.io/supadart/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@itscrownie">
+<meta name="twitter:image" content="https://mmvergara.github.io/supadart/og.png">
+
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/logo-mark.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-mark.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Supadart",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "A Dart CLI that generates typesafe Dart and Flutter classes from your Supabase database schema.",
+  "url": "https://mmvergara.github.io/supadart/",
+  "downloadUrl": "https://pub.dev/packages/supadart",
+  "codeRepository": "https://github.com/mmvergara/supadart",
+  "license": "https://github.com/mmvergara/supadart/blob/main/LICENSE",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Mark Vergara", "url": "https://markvergara.dev/" }
+}
+</script>
+
+<style>
+/* Layout: a single scrolling page. Hero pairs the pitch with three stacked code "layers" (table, class, query) echoing the logo; then steps, code showcase, features, links. */
+:root {
+  --bg: #F3F7F5;
+  --surface: #FFFFFF;
+  --ink: #0C1F1A;
+  --muted: #52635D;
+  --line: #D8E3DE;
+  --green: #0E9F6E;
+  --green-soft: #DDF5EB;
+  --blue: #1D6FE0;
+  --code-bg: #0E1A17;
+  --code-fg: #DCE8E3;
+  --code-dim: #7D948C;
+  --code-key: #4FA3FF;
+  --code-str: #34E0A1;
+  --code-type: #F2C46B;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 14px;
+  --maxw: 1120px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0A1311;
+    --surface: #111D1A;
+    --ink: #E5EFEB;
+    --muted: #93A8A0;
+    --line: #22322E;
+    --green: #34E0A1;
+    --green-soft: #12352A;
+    --blue: #5AA8FF;
+    --code-bg: #07100E;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: var(--maxw); margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+h2 { font-size: clamp(28px, 4vw, 40px); }
+.eyebrow { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); font-weight: 600; }
+.lede { color: var(--muted); font-size: 18px; max-width: 58ch; margin: 0; }
+section { padding-block: 88px; }
+.section-head { display: grid; gap: 12px; margin-bottom: 40px; max-width: 64ch; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; }
+.brand img { height: 30px; width: auto; }
+.brand .dark-logo { display: none; }
+@media (prefers-color-scheme: dark) { .brand .light-logo { display: none; } .brand .dark-logo { display: block; } }
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500; }
+.nav-links a { text-decoration: none; color: var(--muted); }
+.nav-links a:hover { color: var(--ink); }
+.nav-links .gh { color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 640px) { .nav-links .opt { display: none; } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: var(--green); color: #06140F; }
+.btn-ghost { border-color: var(--line); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--green); }
+
+/* Hero */
+.hero { padding-block: 72px 96px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+@media (max-width: 920px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+.hero-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 68px); }
+.hero h1 em { font-style: normal; color: var(--green); }
+.install {
+  display: flex; align-items: center; gap: 12px; max-width: 100%;
+  background: var(--code-bg); color: var(--code-fg); border-radius: 12px;
+  padding: 12px 12px 12px 18px; font-family: var(--font-mono); font-size: 14.5px;
+}
+.install code { overflow-x: auto; white-space: nowrap; flex: 1; min-width: 0; }
+.install .prompt { color: var(--code-str); user-select: none; margin-right: 8px; }
+.copy { flex: none; font: 600 13px var(--font-body); color: var(--code-fg); background: #ffffff14; border: 1px solid #ffffff22; padding: 7px 12px; border-radius: 8px; cursor: pointer; }
+.copy:hover { background: #ffffff26; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.badges img { height: 20px; width: auto; }
+
+/* Layer stack */
+.stack { position: relative; display: grid; min-width: 0; }
+.layer {
+  grid-area: 1 / 1; align-self: start; background: var(--code-bg); color: var(--code-fg);
+  border: 1px solid #ffffff24; border-radius: var(--radius);
+  box-shadow: 0 24px 48px -24px #04100c80;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.65;
+  overflow: hidden; min-width: 0;
+}
+.layer header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid #ffffff12; font-size: 12px; color: var(--code-dim); }
+.layer header b { color: var(--code-fg); font-weight: 600; }
+.layer header .tag { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; }
+.layer pre { margin: 0; padding: 14px 16px 16px; overflow-x: auto; }
+.l1 { transform: translate(0, 0); width: 86%; }
+.l1 .tag { background: #34E0A124; color: var(--code-str); }
+.l2 { transform: translate(7%, 172px); width: 88%; }
+.l2 .tag { background: #F2C46B24; color: var(--code-type); }
+.l3 { transform: translate(14%, 384px); width: 86%; }
+.l3 .tag { background: #4FA3FF24; color: var(--code-key); }
+.stack { padding-bottom: 384px; }
+@media (max-width: 560px) {
+  .l1, .l2, .l3 { width: 100%; }
+  .l2 { transform: translate(0, 172px); }
+  .l3 { transform: translate(0, 390px); }
+  .stack { padding-bottom: 390px; }
+}
+.k { color: var(--code-key); }
+.s { color: var(--code-str); }
+.t { color: var(--code-type); }
+.c { color: var(--code-dim); }
+
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.step .n { font-family: var(--font-mono); font-weight: 600; font-size: 13px; color: var(--green); }
+.step h3 { font-size: 21px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+.snippet { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 12px 14px; font-family: var(--font-mono); font-size: 13px; overflow-x: auto; white-space: pre; }
+
+/* Showcase */
+.showcase { background: var(--surface); border-block: 1px solid var(--line); }
+.tabs-wrap { display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: start; }
+@media (max-width: 860px) { .tabs-wrap { grid-template-columns: 1fr; } }
+.tablist { display: grid; gap: 8px; }
+.tab {
+  text-align: left; font: inherit; color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; cursor: pointer; display: grid; gap: 2px;
+}
+.tab b { font-family: var(--font-display); font-size: 17px; }
+.tab span { color: var(--muted); font-size: 14px; }
+.tab[aria-selected="true"] { border-color: var(--green); background: var(--green-soft); }
+.panel { background: var(--code-bg); color: var(--code-fg); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.panel header { padding: 12px 18px; border-bottom: 1px solid #ffffff12; font-family: var(--font-mono); font-size: 12px; color: var(--code-dim); }
+.panel pre { margin: 0; padding: 20px 18px 24px; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: auto; }
+@media (max-width: 860px) { .tablist { grid-template-columns: repeat(2, 1fr); } }
+
+/* Features */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+@media (max-width: 920px) { .features { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) { .features { grid-template-columns: 1fr; } }
+.feature { background: var(--surface); padding: 26px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.feature h3 { font-size: 18px; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; }
+.feature code { font-family: var(--font-mono); font-size: 13px; background: var(--green-soft); padding: 1px 6px; border-radius: 5px; }
+.types { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; font-family: var(--font-mono); font-size: 13px; }
+.types span { border: 1px solid var(--line); background: var(--surface); padding: 6px 10px; border-radius: 8px; color: var(--muted); }
+.types b { color: var(--ink); font-weight: 600; }
+
+/* Links */
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 860px) { .links { grid-template-columns: 1fr; } }
+.link-group { display: grid; gap: 4px; align-content: start; }
+.link-group h3 { font-size: 14px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+.link-group a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500; }
+.link-group a:hover { color: var(--green); }
+.link-group a span { color: var(--muted); }
+
+/* Closing */
+.closing { text-align: left; }
+.closing .box { background: var(--code-bg); color: #E5EFEB; border-radius: 20px; padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+@media (max-width: 760px) { .closing .box { grid-template-columns: 1fr; } }
+.closing h2 { color: #F3F7F5; }
+.closing p { color: #A9BDB5; margin: 12px 0 0; max-width: 52ch; }
+.closing img { width: 120px; height: auto; }
+.closing .cta { margin-top: 24px; }
+.closing .btn-primary { background: #34E0A1; color: #06140F; }
+.closing .btn-primary:hover { background: #F3F7F5; }
+.closing .btn-ghost { background: transparent; color: #E5EFEB; border-color: #ffffff2e; }
+
+footer { padding-block: 40px 56px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Supadart home">
+      <img class="light-logo" src="assets/logo.svg" alt="supadart" width="143" height="32">
+      <img class="dark-logo" src="assets/logo-dark.svg" alt="supadart" width="143" height="32">
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#features">Features</a>
+      <a class="opt" href="https://github.com/mmvergara/supadart#readme">Docs</a>
+      <a class="gh" href="https://github.com/mmvergara/supadart">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Supabase × Dart code generator</div>
+        <h1>Your Supabase schema, <em>typed</em> in Dart.</h1>
+        <p class="lede">Supadart reads your database and writes the Dart and Flutter classes for you: models, insert and update helpers, enums, and a typed client. Run one command whenever the schema changes.</p>
+        <div class="install">
+          <code><span class="prompt">$</span>dart pub global activate supadart</code>
+          <button class="copy" type="button" id="copy-install" data-copy="dart pub global activate supadart">Copy</button>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/mmvergara/supadart#generating-dart-classes">Get started</a>
+          <a class="btn btn-ghost" href="https://pub.dev/packages/supadart">View on pub.dev</a>
+        </div>
+        <div class="badges">
+          <img src="https://img.shields.io/pub/v/supadart?color=0E9F6E" alt="pub.dev version" height="20" loading="lazy">
+          <img src="https://img.shields.io/github/stars/mmvergara/supadart?color=1D6FE0" alt="GitHub stars" height="20" loading="lazy">
+          <img src="https://img.shields.io/pub/points/supadart" alt="pub points" height="20" loading="lazy">
+        </div>
+      </div>
+
+      <div class="stack" aria-label="From a Supabase table to a typed Dart query">
+        <div class="layer l1">
+          <header><b>books</b><span class="tag">Your table</span></header>
+<pre><span class="k">create table</span> public.books (
+  id     <span class="t">bigint</span> generated by default as identity,
+  name   <span class="t">varchar</span> <span class="k">not null</span>,
+  price  <span class="t">integer</span> <span class="k">not null</span>,
+  created_at <span class="t">timestamptz</span> default now()
+);</pre>
+        </div>
+        <div class="layer l2">
+          <header><b>generated_classes.dart</b><span class="tag">Generated</span></header>
+<pre><span class="k">class</span> <span class="t">Books</span> <span class="k">implements</span> <span class="t">SupadartClass</span>&lt;<span class="t">Books</span>&gt; {
+  <span class="k">final</span> <span class="t">BigInt</span> id;
+  <span class="k">final</span> <span class="t">String</span> name;
+  <span class="k">final</span> <span class="t">int</span> price;
+  <span class="k">final</span> <span class="t">DateTime</span>? createdAt;
+  <span class="c">// fromJson, toJson, insert, update, copyWith…</span>
+}</pre>
+        </div>
+        <div class="layer l3">
+          <header><b>main.dart</b><span class="tag">Your app</span></header>
+<pre><span class="c">// List&lt;Books&gt;, checked at compile time</span>
+<span class="k">final</span> books = <span class="k">await</span> supabase.books
+    .select()
+    .withConverter(<span class="t">Books</span>.converter);</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How it works</div>
+        <h2>From table to typed query in three steps</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="n">01</span>
+          <h3>Install the CLI</h3>
+          <p>Supadart is a Dart package. Activate it once and it's on your path.</p>
+          <div class="snippet">dart pub global activate supadart</div>
+        </article>
+        <article class="step">
+          <span class="n">02</span>
+          <h3>Point it at your project</h3>
+          <p>Use your project URL and secret key. Keep the key in a gitignored <code>.env</code> and never ship it in your app.</p>
+          <div class="snippet">supadart --url &lt;url&gt; --key &lt;secret&gt;</div>
+        </article>
+        <article class="step">
+          <span class="n">03</span>
+          <h3>Query with real types</h3>
+          <p>Import the generated file. Tables, columns and rows are Dart types your editor can complete and check.</p>
+          <div class="snippet">supabase.books.select()</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">In your code</div>
+        <h2>Write queries your compiler understands</h2>
+        <p class="lede">The generated helpers know which columns are required, which are optional, and what type each one is.</p>
+      </div>
+      <div class="tabs-wrap">
+        <div class="tablist" role="tablist" aria-label="Query examples">
+          <button class="tab" role="tab" id="tab-fetch" aria-controls="panel" aria-selected="true" data-tab="fetch"><b>Fetch</b><span>Rows come back as model objects</span></button>
+          <button class="tab" role="tab" id="tab-insert" aria-controls="panel" aria-selected="false" data-tab="insert"><b>Insert</b><span>Required columns are required</span></button>
+          <button class="tab" role="tab" id="tab-update" aria-controls="panel" aria-selected="false" data-tab="update"><b>Update</b><span>Only the fields you pass</span></button>
+          <button class="tab" role="tab" id="tab-enums" aria-controls="panel" aria-selected="false" data-tab="enums"><b>Enums</b><span>Read from your database</span></button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel" aria-labelledby="tab-fetch">
+          <header id="panel-file">fetch.dart</header>
+          <pre id="panel-code"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Features</div>
+        <h2>Everything a model layer needs, generated</h2>
+      </div>
+      <div class="features">
+        <div class="feature"><h3>Immutable classes</h3><p>Every table and view becomes a class with <code>fromJson</code>, <code>toJson</code> and <code>copyWith</code>.</p></div>
+        <div class="feature"><h3>Typed client</h3><p>Tables become getters on your client, so <code>supabase.books</code> replaces <code>from('books')</code>.</p></div>
+        <div class="feature"><h3>Insert and update helpers</h3><p>Required and optional columns come straight from your schema, defaults and identity columns included.</p></div>
+        <div class="feature"><h3>Enums from your database</h3><p>Postgres enums become Dart enums that keep each label in <code>.value</code>.</p></div>
+        <div class="feature"><h3>Multiple schemas</h3><p>Generate from <code>public</code> and any other exposed schema in one run.</p></div>
+        <div class="feature"><h3>Typed JSONB</h3><p>Map a JSONB column to your own Dart model instead of a loose map.</p></div>
+        <div class="feature"><h3>Storage buckets</h3><p>Each bucket becomes a getter, like <code>supabase.storage.avatars</code>.</p></div>
+        <div class="feature"><h3>Column selection</h3><p>Select only the columns you need and still get a typed object back.</p></div>
+        <div class="feature"><h3>Dart or Flutter</h3><p>Pick Flutter or pure Dart imports, and one file or one file per class.</p></div>
+      </div>
+      <div class="types" aria-label="Example type mappings">
+        <span>int8 → <b>BigInt</b></span>
+        <span>numeric → <b>num</b></span>
+        <span>timestamptz → <b>DateTime</b></span>
+        <span>interval → <b>Duration</b></span>
+        <span>jsonb → <b>Map or your model</b></span>
+        <span>enum → <b>Dart enum</b></span>
+        <span>text[] → <b>List&lt;String&gt;</b></span>
+        <span>geometry → <b>PostGIS types</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Resources</div>
+        <h2>Learn more</h2>
+      </div>
+      <div class="links">
+        <div class="link-group">
+          <h3>Docs (README)</h3>
+          <a href="https://github.com/mmvergara/supadart#generating-dart-classes">Getting started <span>→</span></a>
+          <a href="https://github.com/mmvergara/supadart#example-usage">Example usage <span>→</span></a>
+          <a href="https://github.com/mmvergara/supadart#working-with-enums">Enums <span>→</span></a>
+          <a href="https://github.com/mmvergara/supadart#working-with-multiple-schemas">Multiple schemas <span>→</span></a>
+          <a href="https://github.com/mmvergara/supadart#working-with-jsonb-custom-types">JSONB custom types <span>→</span></a>
+          <a href="https://github.com/mmvergara/supadart#conversion-table-">Type conversion table <span>→</span></a>
+        </div>
+        <div class="link-group">
+          <h3>Project</h3>
+          <a href="https://pub.dev/packages/supadart">pub.dev package <span>↗</span></a>
+          <a href="https://github.com/mmvergara/supadart">GitHub repository <span>↗</span></a>
+          <a href="https://github.com/mmvergara/supadart/blob/main/CHANGELOG.md">Changelog <span>↗</span></a>
+          <a href="https://github.com/mmvergara/supadart/issues">Report an issue <span>↗</span></a>
+        </div>
+        <div class="link-group">
+          <h3>Supabase</h3>
+          <a href="https://supabase.com/docs/reference/dart/introduction">Supabase Dart reference <span>↗</span></a>
+          <a href="https://supabase.com/docs/guides/getting-started/quickstarts/flutter">Flutter quickstart <span>↗</span></a>
+          <a href="https://supabase.com/docs/guides/api/using-custom-schemas">Exposing custom schemas <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2>Stop hand-writing models.</h2>
+          <p>Supadart is free and open source under the MIT license. Generate your classes in under a minute.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://github.com/mmvergara/supadart#generating-dart-classes">Get started</a>
+            <a class="btn btn-ghost" href="https://github.com/mmvergara/supadart">Star on GitHub</a>
+          </div>
+        </div>
+        <img src="assets/logo-mark.svg" alt="" width="120" height="120">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built by <a href="https://markvergara.dev/">Mark Vergara</a>. MIT licensed.</span>
+    <nav aria-label="Author">
+      <a href="https://markvergara.dev/">Website</a>
+      <a href="https://github.com/mmvergara">GitHub</a>
+      <a href="https://x.com/itscrownie">X</a>
+      <a href="https://www.linkedin.com/in/mark-matthew-vergara/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const examples = {
+  fetch: ["fetch.dart", `<span class="c">// books is a List&lt;Books&gt;</span>
+<span class="k">final</span> books = <span class="k">await</span> supabase.books
+    .select()
+    .withConverter(<span class="t">Books</span>.converter);
+
+<span class="c">// book is a single Books</span>
+<span class="k">final</span> book = <span class="k">await</span> supabase.books
+    .select()
+    .eq(<span class="t">Books</span>.c_id, <span class="s">1</span>)
+    .single()
+    .withConverter(<span class="t">Books</span>.converterSingle);`],
+  insert: ["insert.dart", `<span class="c">// name and price are required, description is optional</span>
+<span class="k">await</span> supabase.books.insert(
+  <span class="t">Books</span>.insert(
+    name: <span class="s">'Learn Flutter'</span>,
+    description: <span class="s">'Endless brackets and braces'</span>,
+    price: <span class="s">2</span>,
+  ),
+);`],
+  update: ["update.dart", `<span class="c">// only the fields you pass are sent</span>
+<span class="k">await</span> supabase.books
+    .update(<span class="t">Books</span>.update(name: <span class="s">'New Book Name'</span>))
+    .eq(<span class="t">Books</span>.c_id, <span class="s">1</span>);
+
+<span class="k">await</span> supabase.books.delete().eq(<span class="t">Books</span>.c_id, <span class="s">1</span>);`],
+  enums: ["enums.dart", `<span class="c">// from: create type mood as enum ('happy', 'sad', 'neutral');</span>
+
+<span class="k">await</span> supabase.enum_types.insert(
+  <span class="t">EnumTypes</span>.insert(mood: <span class="t">MOOD</span>.happy),
+);
+
+<span class="k">final</span> happy = <span class="k">await</span> supabase.enum_types
+    .select()
+    .eq(<span class="t">EnumTypes</span>.c_mood, <span class="t">MOOD</span>.happy.value)
+    .withConverter(<span class="t">EnumTypes</span>.converter);`],
+};
+
+const tabs = [...document.querySelectorAll(".tab")];
+const panel = document.getElementById("panel");
+function show(name) {
+  const [file, code] = examples[name];
+  document.getElementById("panel-file").textContent = file;
+  document.getElementById("panel-code").innerHTML = code;
+  tabs.forEach(t => {
+    const on = t.dataset.tab === name;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on) panel.setAttribute("aria-labelledby", t.id);
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => show(t.dataset.tab));
+  t.addEventListener("keydown", e => {
+    const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const next = tabs[(i + d + tabs.length) % tabs.length];
+    next.focus(); show(next.dataset.tab);
+  });
+});
+show("fetch");
+
+document.querySelectorAll(".copy").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = "Copied"; }
+    catch { btn.textContent = "Select it"; }
+    setTimeout(() => (btn.textContent = "Copy"), 1600);
+  });
+});
+</script>
+</body>
+</html>
